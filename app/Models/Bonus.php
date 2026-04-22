@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Bonus extends Model
 {
     use HasFactory, SoftDeletes;
-
     protected $fillable = [
         'boarding_house_id',
         'image',

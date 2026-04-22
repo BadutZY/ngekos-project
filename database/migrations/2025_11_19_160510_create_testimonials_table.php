@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('testimonials', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('boarding_house_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('boarding_house_id')->constrained();
             $table->string('photo');
-            $table->text('content');
             $table->string('name');
+            $table->text('content');
             $table->integer('rating');
-            $table->timestamps();
             $table->softDeletes();
+            $table->timestamps();
         });
     }
 

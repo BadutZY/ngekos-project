@@ -3,44 +3,45 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\TestimonialResource\Pages;
-use App\Filament\Resources\TestimonialResource\RelationManagers;
 use App\Models\Testimonial;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
-use Illuminate\Support\Str;
 
 class TestimonialResource extends Resource
 {
     protected static ?string $model = Testimonial::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Boarding House Management';
+
+    protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Select::make('boarding_house_id')
-                    ->relationship('boardingHouse', 'name')
-                    ->required(),
                 Forms\Components\FileUpload::make('photo')
                     ->image()
-                    ->directory('testimonial')
+                    ->directory('testimonials')
                     ->required()
                     ->columnSpan(2),
-                Forms\Components\Textarea::make('content')
+                Forms\Components\Select::make('boarding_house_id')
+                    ->relationship('boardingHouse', 'name')
+                    ->required()
+                    ->columnSpan(2),
+                Forms\Components\TextArea::make('content')
                     ->required()
                     ->columnSpan(2),
                 Forms\Components\TextInput::make('name')
                     ->required(),
                 Forms\Components\TextInput::make('rating')
+                    ->numeric()
                     ->minValue(1)
                     ->maxValue(5)
                     ->required(),
+
             ]);
     }
 
@@ -48,11 +49,12 @@ class TestimonialResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('boardingHouse.name'),
                 Tables\Columns\ImageColumn::make('photo'),
+                Tables\Columns\TextColumn::make('boardingHouse.name'),
                 Tables\Columns\TextColumn::make('content'),
                 Tables\Columns\TextColumn::make('name'),
-                Tables\Columns\TextColumn::make('rating')
+                Tables\Columns\TextColumn::make('rating'),
+
             ])
             ->filters([
                 //

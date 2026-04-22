@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\BoardingHouseResource\Pages;
 use App\Models\BoardingHouse;
 use Filament\Forms;
+use Filament\Forms\Components\Tabs;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -15,7 +16,9 @@ class BoardingHouseResource extends Resource
 {
     protected static ?string $model = BoardingHouse::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $navigationGroup = 'Boarding House Management';
+
+    protected static ?string $navigationIcon = 'heroicon-o-home-modern';
 
     public static function form(Form $form): Form
     {
@@ -23,11 +26,11 @@ class BoardingHouseResource extends Resource
             ->schema([
                 Forms\Components\Tabs::make('Tabs')
                     ->tabs([
-                        Forms\Components\Tabs\Tab::make('Informasi Umum')
+                        Tabs\Tab::make('Informasi Umum')
                             ->schema([
                                 Forms\Components\FileUpload::make('thumbnail')
                                     ->image()
-                                    ->directory('boarding_house')
+                                    ->directory('boarding-houses')
                                     ->required(),
                                 Forms\Components\TextInput::make('name')
                                     ->required()
@@ -50,8 +53,9 @@ class BoardingHouseResource extends Resource
                                     ->numeric()
                                     ->prefix('IDR')
                                     ->required(),
-                                Forms\Components\TextInput::make('address')
+                                Forms\Components\Textarea::make('address')
                                     ->required(),
+
                             ]),
                         Forms\Components\Tabs\Tab::make('Bonus Ngekos')
                             ->schema([
@@ -64,12 +68,11 @@ class BoardingHouseResource extends Resource
                                             ->required(),
                                         Forms\Components\TextInput::make('name')
                                             ->required(),
-                                        Forms\Components\TextInput::make('description')
-                                            ->required(),
+                                        Forms\Components\TextInput::make('description'),
                                     ]),
 
                             ]),
-                        Forms\Components\Tabs\Tab::make('Kamar')
+                        Tabs\Tab::make('Kamar')
                             ->schema([
                                 Forms\Components\Repeater::make('rooms')
                                     ->relationship('rooms')
@@ -111,8 +114,7 @@ class BoardingHouseResource extends Resource
                 Tables\Columns\TextColumn::make('name'),
                 Tables\Columns\TextColumn::make('city.name'),
                 Tables\Columns\TextColumn::make('category.name'),
-                Tables\Columns\TextColumn::make('price')
-                    ->money('IDR'),
+                Tables\Columns\TextColumn::make('price'),
                 Tables\Columns\ImageColumn::make('thumbnail'),
             ])
             ->filters([
@@ -121,7 +123,6 @@ class BoardingHouseResource extends Resource
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\ViewAction::make(),
-                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

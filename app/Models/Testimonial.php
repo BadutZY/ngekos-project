@@ -13,8 +13,8 @@ class Testimonial extends Model
     protected $fillable = [
         'boarding_house_id',
         'photo',
-        'content',
         'name',
+        'content',
         'rating',
     ];
 
