@@ -14,8 +14,8 @@ class TransactionResource extends Resource
 {
     protected static ?string $model = Transaction::class;
 
-    protected static ?string $navigationGroup = 'Boarding House Management';
-    
+    protected static ?string $navigationGroup = 'Boarding House Manajemen';
+
     protected static ?string $navigationIcon = 'heroicon-o-currency-dollar';
 
     public static function form(Form $form): Form
@@ -41,7 +41,7 @@ class TransactionResource extends Resource
                     ->email()
                     ->required(),
 
-                Forms\Components\TextInput::make('phone')
+                Forms\Components\TextInput::make('phone_number')
                     ->required(),
 
                 Forms\Components\Select::make('payment_method')

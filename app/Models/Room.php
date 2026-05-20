@@ -22,14 +22,15 @@ class Room extends Model
 
     public function boardingHouse()
     {
-        return $this->hasMany(boardingHouse::class);
+        return $this->belongsTo(boardingHouse::class);
     }
 
     public function images()
     {
         return $this->hasMany(RoomImage::class);
     }
-        public function transactions()
+
+    public function transactions()
     {
         return $this->hasMany(Transaction::class);
     }

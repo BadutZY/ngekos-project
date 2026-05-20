@@ -15,8 +15,7 @@ use Illuminate\Support\Str;
 class BoardingHouseResource extends Resource
 {
     protected static ?string $model = BoardingHouse::class;
-
-    protected static ?string $navigationGroup = 'Boarding House Management';
+    protected static ?string $navigationGroup = 'Boarding House Manajemen';
 
     protected static ?string $navigationIcon = 'heroicon-o-home-modern';
 

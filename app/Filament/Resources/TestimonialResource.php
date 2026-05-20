@@ -13,8 +13,7 @@ use Filament\Tables\Table;
 class TestimonialResource extends Resource
 {
     protected static ?string $model = Testimonial::class;
-
-    protected static ?string $navigationGroup = 'Boarding House Management';
+    protected static ?string $navigationGroup = 'Boarding House Manajemen';
 
     protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
