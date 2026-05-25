@@ -48,7 +48,7 @@ class TransactionRepository implements TransactionRepositoryInterface
 
     private function generateTransactionCode()
     {
-        return 'PENGUSSAHAMUDA'.rand(1000, 9999);
+        return 'PACARKIMMY'.rand(1000, 9999);
     }
 
     private function calculateTotalAmount($pricePerMonth, $duration)

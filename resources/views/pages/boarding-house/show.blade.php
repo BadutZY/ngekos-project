@@ -79,21 +79,6 @@
                             class="tab-link rounded-full p-[8px_14px] border border-[#F1F2F6] text-sm font-semibold hover:bg-ngekos-black hover:text-white transition-all duration-300"
                             data-target-tab="#Testimonials-Tab">Testimonials</button>
                     </div>
-                    <div class="swiper-slide !w-fit">
-                        <button
-                            class="tab-link rounded-full p-[8px_14px] border border-[#F1F2F6] text-sm font-semibold hover:bg-ngekos-black hover:text-white transition-all duration-300"
-                            data-target-tab="#Rules-Tab">Rules</button>
-                    </div>
-                    <div class="swiper-slide !w-fit">
-                        <button
-                            class="tab-link rounded-full p-[8px_14px] border border-[#F1F2F6] text-sm font-semibold hover:bg-ngekos-black hover:text-white transition-all duration-300"
-                            data-target-tab="#Contact-Tab">Contact</button>
-                    </div>
-                    <div class="swiper-slide !w-fit">
-                        <button
-                            class="tab-link rounded-full p-[8px_14px] border border-[#F1F2F6] text-sm font-semibold hover:bg-ngekos-black hover:text-white transition-all duration-300"
-                            data-target-tab="#Rewards-Tab">Rewards</button>
-                    </div>
                 </div>
             </div>
             <div id="TabsContent" class="px-5">
@@ -142,12 +127,6 @@
                         @endforeach
                         </div>
                     </div>
-                    <div id="Rules-Tab" class="tab-content flex-col gap-5 hidden">Lorem ipsum dolor sit amet consectetur
-                        adipisicing elit. Porro, vitae.</div>
-                    <div id="Contact-Tab" class="tab-content flex-col gap-5 hidden">Lorem ipsum dolor sit amet consectetur
-                        adipisicing elit. Porro, vitae.</div>
-                    <div id="Rewards-Tab" class="tab-content flex-col gap-5 hidden">Lorem ipsum dolor sit amet consectetur
-                        adipisicing elit. Porro, vitae.</div>
                 </div>
         </main>
         <div id="BottomNav" class="relative flex w-full h-[138px] shrink-0">
